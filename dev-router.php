@@ -14,11 +14,17 @@ if ($path === '/') {
     readfile(__DIR__ . '/frontend/index2.html');
     return true;
 }
+// Same as .htaccess: /about, /terms, /refund-policy, /privacy-policy show frontend/<name>.html
+if (preg_match('#^/(about|terms|refund-policy|privacy-policy)/?$#', $path, $m)) {
+    header('Content-Type: text/html; charset=utf-8');
+    readfile(__DIR__ . '/frontend/' . $m[1] . '.html');
+    return true;
+}
 if (str_starts_with($path, '/assets/')) {
     $f = realpath(__DIR__ . '/frontend' . $path);
     $base = realpath(__DIR__ . '/frontend/assets');
     if ($f && str_starts_with($f, $base . DIRECTORY_SEPARATOR) && is_file($f)) {
-        $types = ['webp' => 'image/webp', 'mp3' => 'audio/mpeg', 'png' => 'image/png', 'jpg' => 'image/jpeg', 'svg' => 'image/svg+xml'];
+        $types = ['css' => 'text/css', 'js' => 'text/javascript', 'webp' => 'image/webp', 'mp3' => 'audio/mpeg', 'png' => 'image/png', 'jpg' => 'image/jpeg', 'svg' => 'image/svg+xml'];
         header('Content-Type: ' . ($types[strtolower(pathinfo($f, PATHINFO_EXTENSION))] ?? 'application/octet-stream'));
         readfile($f);
         return true;

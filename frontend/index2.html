@@ -92,6 +92,18 @@ background:radial-gradient(circle,#d8a65333 2px,transparent 3px) 0 0/46px 46px,l
 .langsel{background:#ffffff14;color:#fff4d9;border:1px solid #d8a65380;border-radius:30px;padding:8px 12px;font-size:13px}
 .langsel option{color:#000}
 .hdr .btn{min-height:40px;padding:8px 18px;font-size:13px}
+.hdr .wrap{flex-wrap:wrap}
+.mnav{order:3;width:100%;display:flex;gap:4px 28px;flex-wrap:wrap;justify-content:center;padding:6px 0 8px;border-top:1px solid #d8a65326}
+.mnav a{color:#f5e3c2;font-size:13px;font-weight:600;white-space:nowrap;padding:2px 0;border-bottom:1px solid transparent}
+.mnav a:hover{color:var(--gold2);border-bottom-color:var(--gold)}
+.menubtn{display:none;width:40px;height:40px;border-radius:50%;border:1px solid #d8a65380;background:#ffffff14;color:var(--gold2);font-size:18px;line-height:1}
+@media(max-width:820px){
+ .menubtn{display:inline-flex;align-items:center;justify-content:center}
+ .mnav{display:none;position:absolute;top:100%;right:20px;width:auto;flex-direction:column;align-items:stretch;gap:0;min-width:240px;background:#1f0a0df2;border:1px solid #d8a65355;border-radius:12px;padding:6px;box-shadow:0 12px 30px #0008}
+ .mnav.open{display:flex}
+ .mnav a{padding:11px 14px;border-radius:8px;border:0;font-size:14px}
+ .mnav a:hover{background:#ffffff12}
+}
 
 /* ---------- HERO ---------- */
 .hero{position:relative;min-height:100vh;display:grid;place-items:center;text-align:center;color:#fff4d9;overflow:hidden}
@@ -259,6 +271,8 @@ body.ready .hero-c>:nth-child(5){animation-delay:1s}
 .contact .reach>span{display:block;margin-bottom:6px}.contact .reach a{word-break:break-all}
 .foot{background:#1a070a;color:#d9bfa6;font-size:12px;padding:18px 0}
 .foot .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.flinks{display:flex;flex-wrap:wrap;gap:4px 18px;width:100%;padding-bottom:8px;margin-bottom:4px;border-bottom:1px solid #d8a65326}
+.flinks a{color:var(--gold2);font-size:13px}.flinks a:hover{text-decoration:underline}
 .snd{position:fixed;left:18px;bottom:18px;z-index:40;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:40px;border:1px solid var(--gold);background:#14070ae6;color:#ffe3a6;font:inherit;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 8px 25px #0005}
 .snd[hidden]{display:none}
 .snd:hover{background:var(--gold);color:var(--deep)}
@@ -345,7 +359,9 @@ body.ready .hero-c>:nth-child(5){animation-delay:1s}
 <header class="hdr" id="hdr">
   <div class="wrap">
     <a class="brand" href="#top"><img src="assets/logo.webp" alt=""><span><strong data-i="brand">ஞான சக்தி பீடம்</strong><small data-i="place">திருவண்ணாமலை</small></span></a>
+    <nav class="mnav" id="mnav" aria-label="Pages"><a href="/about" data-i="ft_about">About Us</a><a href="/terms" data-i="ft_terms">Terms and Conditions</a><a href="/refund-policy" data-i="ft_refund">Refund Policy</a><a href="/privacy-policy" data-i="ft_privacy">Privacy Policy</a></nav>
     <div class="tools">
+      <button type="button" class="menubtn" id="menuBtn" aria-controls="mnav" aria-expanded="false" aria-label="Menu">☰</button>
       <select class="langsel" id="langSel" aria-label="Language"></select>
       <a class="btn" href="#register" data-i="cta_register">தியானலிங்கம் பதிவு செய்ய</a>
     </div>
@@ -451,7 +467,7 @@ body.ready .hero-c>:nth-child(5){animation-delay:1s}
     </div>
   </section>
 </main>
-<footer class="foot"><div class="wrap"><span>© 2026 Gnana Sakthi Peedam · Our People Hindu Spiritual Trust</span><span data-i="sivaya"></span></div></footer>
+<footer class="foot"><div class="wrap"><nav class="flinks" aria-label="Policies"><a href="/about" data-i="ft_about">About Us</a><a href="/terms" data-i="ft_terms">Terms and Conditions</a><a href="/refund-policy" data-i="ft_refund">Refund Policy</a><a href="/privacy-policy" data-i="ft_privacy">Privacy Policy</a></nav><span>© 2026 Gnana Sakthi Peedam · Our People Hindu Spiritual Trust</span><span data-i="sivaya"></span></div></footer>
 <audio id="welcomeAudio" src="assets/welcome-audio.mp3" preload="auto"></audio>
 <button type="button" class="snd" id="sndBtn" hidden><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span data-i="snd_stop"></span></button>
 <a class="float" href="https://wa.me/919940244981" target="_blank" rel="noopener" aria-label="WhatsApp">WhatsApp ↗</a>
@@ -572,6 +588,10 @@ const T = {
  send_btn:{ta:"WhatsApp-இல் அனுப்ப →",en:"Submit via WhatsApp →",kn:"WhatsApp ಮೂಲಕ ಸಲ್ಲಿಸಿ →",te:"WhatsApp ద్వారా సమర్పించండి →",hi:"WhatsApp से भेजें →"},
  sent_title:{ta:"உங்கள் விவரங்கள் தயார்!",en:"Your details are ready!",kn:"ನಿಮ್ಮ ವಿವರಗಳು ಸಿದ್ಧವಾಗಿವೆ!",te:"మీ వివరాలు సిద్ధంగా ఉన్నాయి!",hi:"आपका विवरण तैयार है!"},
  sent_text:{ta:"நன்றி! உங்கள் பதிவு விவரங்கள் WhatsApp மூலம் பீடத்திற்கு அனுப்பப்படும்.",en:"Thank you! Your registration details will be sent to the Peedam on WhatsApp.",kn:"ಧನ್ಯವಾದಗಳು! ನಿಮ್ಮ ನೋಂದಣಿ ವಿವರಗಳನ್ನು WhatsApp ಮೂಲಕ ಪೀಠಕ್ಕೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.",te:"ధన్యవాదాలు! మీ నమోదు వివరాలు WhatsApp ద్వారా పీఠానికి పంపబడతాయి.",hi:"धन्यवाद! आपका पंजीकरण विवरण WhatsApp के ज़रिए पीठ को भेजा जाएगा."},
+ ft_about:{ta:"எங்களைப் பற்றி",en:"About Us",kn:"ನಮ್ಮ ಬಗ್ಗೆ",te:"మా గురించి",hi:"हमारे बारे में"},
+ ft_terms:{ta:"விதிமுறைகள்",en:"Terms and Conditions",kn:"ನಿಯಮಗಳು ಮತ್ತು ಷರತ್ತುಗಳು",te:"నిబంధనలు మరియు షరతులు",hi:"नियम और शर्तें"},
+ ft_refund:{ta:"பணம் திருப்பித் தருதல்",en:"Refund Policy",kn:"ಮರುಪಾವತಿ ನೀತಿ",te:"రీఫండ్ విధానం",hi:"रिफंड नीति"},
+ ft_privacy:{ta:"தனியுரிமைக் கொள்கை",en:"Privacy Policy",kn:"ಗೌಪ್ಯತಾ ನೀತಿ",te:"గోప్యతా విధానం",hi:"गोपनीयता नीति"},
  sivaya:{ta:"சிவாய நம!",en:"Sivaya Nama!",kn:"ಶಿವಾಯ ನಮಃ!",te:"శివాయ నమః!",hi:"शिवाय नमः!"}
 };
 
@@ -667,6 +687,15 @@ function setLang(l){
   updatePrice();
   try{ localStorage.setItem('gsp_lang', l); }catch(e){}
 }
+
+/* ---------- Header menu (small screens): About, Terms, Refund, Privacy ---------- */
+(() => {
+  const btn = $('#menuBtn'), nav = $('#mnav');
+  const close = () => { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); };
+  btn.addEventListener('click', e => { e.stopPropagation(); const o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', String(o)); });
+  document.addEventListener('click', e => { if(!nav.contains(e.target)) close(); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') close(); });
+})();
 
 /* ---------- Intro ---------- */
 const sel = $('#langSel'), langsBox = $('#langs');

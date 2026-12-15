@@ -1,0 +1,41 @@
+/* Shared style for /about, /terms, /refund-policy, /privacy-policy (same colours and fonts as the home page) */
+:root{--wine:#701c22;--deep:#2a0e11;--gold:#d8a653;--gold2:#f5d18c;--cream:#fff9ef;--ink:#32241f;--muted:#77655e;--line:#e7d8bf;
+--head:"Cinzel","Noto Serif Tamil","Noto Serif Kannada","Noto Serif Telugu","Noto Serif Devanagari",serif;
+--body:"Nirmala UI","Noto Sans Tamil","Noto Sans Kannada","Noto Sans Telugu","Noto Sans Devanagari",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--body);color:var(--ink);background:var(--cream);line-height:1.75}
+a{color:var(--wine)}
+.wrap{width:min(860px,calc(100% - 40px));margin:auto}
+.hdr{position:sticky;top:0;z-index:10;background:var(--deep);border-bottom:1px solid #d8a65333}
+.hdr>.wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;width:min(1160px,calc(100% - 40px))}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.brand img{width:44px;height:44px;border-radius:50%}
+.brand strong{display:block;font-family:var(--head);color:var(--gold2);font-size:17px;line-height:1.2}
+.brand small{color:#d9bfa6;font-size:12px}
+.langsel{font:inherit;font-size:13px;background:#ffffff14;color:#fff4d9;border:1px solid #d8a65380;border-radius:30px;padding:8px 12px}
+.langsel option{color:#000}
+.pnav{border-top:1px solid #d8a65326;background:#1f0a0d}
+.pnav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:2px 20px;padding:8px 0;width:min(1160px,calc(100% - 40px))}
+.pnav a{color:#f5e3c2;font-size:14px;font-weight:600;text-decoration:none;padding:4px 0;border-bottom:2px solid transparent;white-space:nowrap}
+.pnav a:hover{color:var(--gold2)}
+.pnav a[aria-current="page"]{color:var(--gold2);border-bottom-color:var(--gold)}
+main{padding:40px 0 56px}
+h1{font-family:var(--head);color:var(--wine);font-size:clamp(24px,4vw,34px);line-height:1.35;margin:0 0 6px}
+h2{font-family:var(--head);color:var(--deep);font-size:19px;line-height:1.45;margin:30px 0 8px}
+.updated{color:var(--muted);font-size:14px;margin:0 0 20px}
+.org{font-weight:700;color:var(--wine)}
+.box{background:#fff;border:1px solid var(--line);border-left:4px solid var(--wine);border-radius:10px;padding:14px 18px;margin:18px 0}
+.box h2{margin-top:0}
+.box p:last-child{margin-bottom:0}
+.back{display:inline-block;margin-top:32px;font-weight:700}
+.foot{background:#1a070a;color:#d9bfa6;font-size:13px;padding:22px 0}
+.foot .wrap{width:min(1160px,calc(100% - 40px));display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.fnav{flex-wrap:wrap;gap:6px 18px}
+.foot a{color:var(--gold2);text-decoration:none}
+.foot a:hover,.foot a[aria-current="page"]{text-decoration:underline}
+/* show only the chosen language */
+[data-lang]{display:none}
+html[lang="ta"] section[data-lang="ta"],html[lang="en"] section[data-lang="en"],html[lang="kn"] section[data-lang="kn"],html[lang="te"] section[data-lang="te"],html[lang="hi"] section[data-lang="hi"],
+html[lang="ta"] .pnav[data-lang="ta"],html[lang="en"] .pnav[data-lang="en"],html[lang="kn"] .pnav[data-lang="kn"],html[lang="te"] .pnav[data-lang="te"],html[lang="hi"] .pnav[data-lang="hi"]{display:block}
+html[lang="ta"] .fnav[data-lang="ta"],html[lang="en"] .fnav[data-lang="en"],html[lang="kn"] .fnav[data-lang="kn"],html[lang="te"] .fnav[data-lang="te"],html[lang="hi"] .fnav[data-lang="hi"]{display:flex}
+@media(max-width:640px){.brand small{display:none}.brand strong{font-size:16px}}
