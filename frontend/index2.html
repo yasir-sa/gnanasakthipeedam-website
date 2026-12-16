@@ -247,6 +247,14 @@ body.ready .hero-c>:nth-child(5){animation-delay:1s}
 .fee li{padding:7px 0 7px 30px;position:relative;border-bottom:1px solid #ffffff14}
 .fee li:before{content:"✓";position:absolute;left:0;top:7px;width:20px;height:20px;border-radius:50%;background:var(--gold);color:var(--deep);font-size:12px;display:grid;place-items:center;font-weight:900}
 .fee small{color:#d9bfa6;font-size:12px}
+.fee-col{display:grid;gap:16px}
+.feelinks{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.feelinks .fl-t{grid-column:1/-1;font-weight:800;color:var(--wine);font-size:14px;margin-bottom:2px}
+.feelinks a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:14px;font-weight:600;line-height:1.35;transition:border-color .2s,background .2s}
+.feelinks a.wide{grid-column:1/-1}
+.feelinks a:after{content:"↗";color:var(--wine);font-weight:800}
+.feelinks a:hover{border-color:var(--gold);background:#fff9ef}
+@media(max-width:420px){.feelinks{grid-template-columns:1fr}}
 .form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:0 18px 50px #53241914}
 .form h3{color:var(--wine);font-size:22px}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -359,7 +367,7 @@ body.ready .hero-c>:nth-child(5){animation-delay:1s}
 <header class="hdr" id="hdr">
   <div class="wrap">
     <a class="brand" href="#top"><img src="assets/logo.webp" alt=""><span><strong data-i="brand">ஞான சக்தி பீடம்</strong><small data-i="place">திருவண்ணாமலை</small></span></a>
-    <nav class="mnav" id="mnav" aria-label="Pages"><a href="/about" data-i="ft_about">About Us</a><a href="/terms" data-i="ft_terms">Terms and Conditions</a><a href="/refund-policy" data-i="ft_refund">Refund Policy</a><a href="/privacy-policy" data-i="ft_privacy">Privacy Policy</a></nav>
+    <nav class="mnav" id="mnav" aria-label="Pages"><a href="/about" data-i="ft_about">About Us</a><a href="/terms" data-i="ft_terms">Terms and Conditions</a><a href="/refund-policy" data-i="ft_refund">Refund Policy</a><a href="/privacy-policy" data-i="ft_privacy">Privacy Policy</a><a href="/contact" data-i="ft_contact">Contact Us</a></nav>
     <div class="tools">
       <button type="button" class="menubtn" id="menuBtn" aria-controls="mnav" aria-expanded="false" aria-label="Menu">☰</button>
       <select class="langsel" id="langSel" aria-label="Language"></select>
@@ -424,11 +432,22 @@ body.ready .hero-c>:nth-child(5){animation-delay:1s}
     <div class="wrap">
       <div class="head"><div class="kicker reveal" data-i="nav_register"></div><h2 class="reveal" data-i="reg_title"></h2></div>
       <div class="reg-grid">
+        <div class="fee-col">
         <div class="fee reveal">
           <div class="kicker" data-i="fee_label"></div>
           <div class="amt"><span id="feeAmt">₹6,500</span><small data-i="per_lingam"></small></div>
           <ul><li data-i="inc1"></li><li data-i="inc2"></li><li data-i="s4"></li></ul>
           <small data-i="fee_note"></small>
+        </div>
+        <!-- the four policy pages, so devotees can read them before paying (open in a new tab: the form keeps its data) -->
+        <nav class="feelinks reveal" aria-labelledby="feeLinksT">
+          <div class="fl-t" id="feeLinksT" data-i="fl_title">பணம் செலுத்தும் முன் படிக்கவும்</div>
+          <a href="/about" target="_blank" rel="noopener" data-i="ft_about">எங்களைப் பற்றி</a>
+          <a href="/terms" target="_blank" rel="noopener" data-i="ft_terms">விதிமுறைகள்</a>
+          <a href="/refund-policy" target="_blank" rel="noopener" data-i="ft_refund">பணம் திருப்பித் தருதல்</a>
+          <a href="/privacy-policy" target="_blank" rel="noopener" data-i="ft_privacy">தனியுரிமைக் கொள்கை</a>
+          <a href="/contact" target="_blank" rel="noopener" data-i="ft_contact" class="wide">தொடர்புக்கு</a>
+        </nav>
         </div>
         <form class="form reveal" id="regForm" novalidate>
           <h3 data-i="form_title"></h3>
@@ -467,7 +486,7 @@ body.ready .hero-c>:nth-child(5){animation-delay:1s}
     </div>
   </section>
 </main>
-<footer class="foot"><div class="wrap"><nav class="flinks" aria-label="Policies"><a href="/about" data-i="ft_about">About Us</a><a href="/terms" data-i="ft_terms">Terms and Conditions</a><a href="/refund-policy" data-i="ft_refund">Refund Policy</a><a href="/privacy-policy" data-i="ft_privacy">Privacy Policy</a></nav><span>© 2026 Gnana Sakthi Peedam · Our People Hindu Spiritual Trust</span><span data-i="sivaya"></span></div></footer>
+<footer class="foot"><div class="wrap"><nav class="flinks" aria-label="Policies"><a href="/about" data-i="ft_about">About Us</a><a href="/terms" data-i="ft_terms">Terms and Conditions</a><a href="/refund-policy" data-i="ft_refund">Refund Policy</a><a href="/privacy-policy" data-i="ft_privacy">Privacy Policy</a><a href="/contact" data-i="ft_contact">Contact Us</a></nav><span>© 2026 Gnana Sakthi Peedam · Our People Hindu Spiritual Trust</span><span data-i="sivaya"></span></div></footer>
 <audio id="welcomeAudio" src="assets/welcome-audio.mp3" preload="auto"></audio>
 <button type="button" class="snd" id="sndBtn" hidden><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span data-i="snd_stop"></span></button>
 <a class="float" href="https://wa.me/919940244981" target="_blank" rel="noopener" aria-label="WhatsApp">WhatsApp ↗</a>
@@ -588,10 +607,12 @@ const T = {
  send_btn:{ta:"WhatsApp-இல் அனுப்ப →",en:"Submit via WhatsApp →",kn:"WhatsApp ಮೂಲಕ ಸಲ್ಲಿಸಿ →",te:"WhatsApp ద్వారా సమర్పించండి →",hi:"WhatsApp से भेजें →"},
  sent_title:{ta:"உங்கள் விவரங்கள் தயார்!",en:"Your details are ready!",kn:"ನಿಮ್ಮ ವಿವರಗಳು ಸಿದ್ಧವಾಗಿವೆ!",te:"మీ వివరాలు సిద్ధంగా ఉన్నాయి!",hi:"आपका विवरण तैयार है!"},
  sent_text:{ta:"நன்றி! உங்கள் பதிவு விவரங்கள் WhatsApp மூலம் பீடத்திற்கு அனுப்பப்படும்.",en:"Thank you! Your registration details will be sent to the Peedam on WhatsApp.",kn:"ಧನ್ಯವಾದಗಳು! ನಿಮ್ಮ ನೋಂದಣಿ ವಿವರಗಳನ್ನು WhatsApp ಮೂಲಕ ಪೀಠಕ್ಕೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.",te:"ధన్యవాదాలు! మీ నమోదు వివరాలు WhatsApp ద్వారా పీఠానికి పంపబడతాయి.",hi:"धन्यवाद! आपका पंजीकरण विवरण WhatsApp के ज़रिए पीठ को भेजा जाएगा."},
+ fl_title:{ta:"பணம் செலுத்தும் முன் படிக்கவும்",en:"Please read before you pay",kn:"ಪಾವತಿಸುವ ಮೊದಲು ಓದಿ",te:"చెల్లించే ముందు చదవండి",hi:"भुगतान से पहले पढ़ें"},
  ft_about:{ta:"எங்களைப் பற்றி",en:"About Us",kn:"ನಮ್ಮ ಬಗ್ಗೆ",te:"మా గురించి",hi:"हमारे बारे में"},
  ft_terms:{ta:"விதிமுறைகள்",en:"Terms and Conditions",kn:"ನಿಯಮಗಳು ಮತ್ತು ಷರತ್ತುಗಳು",te:"నిబంధనలు మరియు షరతులు",hi:"नियम और शर्तें"},
  ft_refund:{ta:"பணம் திருப்பித் தருதல்",en:"Refund Policy",kn:"ಮರುಪಾವತಿ ನೀತಿ",te:"రీఫండ్ విధానం",hi:"रिफंड नीति"},
  ft_privacy:{ta:"தனியுரிமைக் கொள்கை",en:"Privacy Policy",kn:"ಗೌಪ್ಯತಾ ನೀತಿ",te:"గోప్యతా విధానం",hi:"गोपनीयता नीति"},
+ ft_contact:{ta:"தொடர்புக்கு",en:"Contact Us",kn:"ಸಂಪರ್ಕಿಸಿ",te:"మమ్మల్ని సంప్రదించండి",hi:"संपर्क करें"},
  sivaya:{ta:"சிவாய நம!",en:"Sivaya Nama!",kn:"ಶಿವಾಯ ನಮಃ!",te:"శివాయ నమః!",hi:"शिवाय नमः!"}
 };
 

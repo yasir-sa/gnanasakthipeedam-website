@@ -15,7 +15,7 @@ if ($path === '/') {
     return true;
 }
 // Same as .htaccess: /about, /terms, /refund-policy, /privacy-policy show frontend/<name>.html
-if (preg_match('#^/(about|terms|refund-policy|privacy-policy)/?$#', $path, $m)) {
+if (preg_match('#^/(about|terms|refund-policy|privacy-policy|contact)/?$#', $path, $m)) {
     header('Content-Type: text/html; charset=utf-8');
     readfile(__DIR__ . '/frontend/' . $m[1] . '.html');
     return true;

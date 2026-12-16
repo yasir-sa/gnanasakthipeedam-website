@@ -39,3 +39,15 @@ html[lang="ta"] section[data-lang="ta"],html[lang="en"] section[data-lang="en"],
 html[lang="ta"] .pnav[data-lang="ta"],html[lang="en"] .pnav[data-lang="en"],html[lang="kn"] .pnav[data-lang="kn"],html[lang="te"] .pnav[data-lang="te"],html[lang="hi"] .pnav[data-lang="hi"]{display:block}
 html[lang="ta"] .fnav[data-lang="ta"],html[lang="en"] .fnav[data-lang="en"],html[lang="kn"] .fnav[data-lang="kn"],html[lang="te"] .fnav[data-lang="te"],html[lang="hi"] .fnav[data-lang="hi"]{display:flex}
 @media(max-width:640px){.brand small{display:none}.brand strong{font-size:16px}}
+/* contact page */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h2{margin:0 0 6px;font-size:17px}
+.card p{margin:0 0 10px}
+.card .big{font-size:18px;font-weight:700;word-break:break-word}
+.card .big a{text-decoration:none}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-block;padding:7px 14px;border-radius:30px;border:1px solid var(--wine);color:var(--wine);text-decoration:none;font-size:14px;font-weight:700}
+.pill:hover{background:var(--wine);color:#fff}
+.pill.wa{border-color:#1f8f5f;color:#1f8f5f}.pill.wa:hover{background:#1f8f5f;color:#fff}
+@media(max-width:640px){.cards{grid-template-columns:1fr}}

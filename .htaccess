@@ -11,6 +11,6 @@ DirectoryIndex index.php index.html
   RewriteRule ^$ frontend/index2.html [L]
   # the page asks for assets/... relative to "/", so serve them from frontend/assets/
   RewriteRule ^assets/(.*)$ frontend/assets/$1 [L]
-  # policy pages: /about, /terms, /refund-policy, /privacy-policy show frontend/<name>.html
-  RewriteRule ^(about|terms|refund-policy|privacy-policy)/?$ frontend/$1.html [L]
+  # policy pages: /about, /terms, /refund-policy, /privacy-policy, /contact show frontend/<name>.html
+  RewriteRule ^(about|terms|refund-policy|privacy-policy|contact)/?$ frontend/$1.html [L]
 </IfModule>
